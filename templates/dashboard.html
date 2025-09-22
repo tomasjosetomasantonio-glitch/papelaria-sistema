@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Dashboard</h2>
+<div class="dashboard-cards">
+    <div class="card">
+        <h3>Vendas Hoje</h3>
+        <p class="card-value">{{ total_today }}</p>
+    </div>
+    <div class="card">
+        <h3>Vendas Esta Semana</h3>
+        <p class="card-value">{{ total_week }}</p>
+    </div>
+</div>
+
+<div class="dashboard-section">
+    <h3>Produtos com Estoque Baixo</h3>
+    {% if low_stock %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Produto</th>
+                    <th>Estoque</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in low_stock %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>{{ product.stock }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum produto com estoque baixo.</p>
+    {% endif %}
+</div>
+{% endblock %}

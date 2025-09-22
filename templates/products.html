@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Gerenciar Produtos</h2>
+
+{% if session.user.role == 'admin' %}
+    <a href="{{ url_for('add_product') }}" class="btn">Adicionar Produto</a>
+{% endif %}
+
+<table>
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Estoque</th>
+            <th>Categoria</th>
+            {% if session.user.role == 'admin' %}
+                <th>Ações</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for product in products %}
+            <tr>
+                <td>{{ product.name }}</td>
+                <td>{{ product.description }}</td>
+                <td>{{ format_currency(product.price) }}</td>
+                <td>{{ product.stock }}</td>
+                <td>{{ product.category }}</td>
+                {% if session.user.role == 'admin' %}
+                    <td>
+                        <a href="{{ url_for('edit_product', product_id=product.id) }}">Editar</a>
+                        <a href="{{ url_for('delete_product', product_id=product.id) }}" onclick="return confirm('Tem certeza que deseja excluir este produto?')">Excluir</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

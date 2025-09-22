@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Histórico de Vendas</h2>
+
+<a href="{{ url_for('new_sale') }}" class="btn">Nova Venda</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Itens</th>
+            <th>Total</th>
+            <th>Método de Pagamento</th>
+            <th>Vendedor</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+            <tr>
+                <td>{{ format_date(sale.date) }}</td>
+                <td>
+                    <ul>
+                        {% for item in sale.items %}
+                            <li>{{ item.quantity }}x {{ item.name }} - {{ format_currency(item.total) }}</li>
+                        {% endfor %}
+                    </ul>
+                </td>
+                <td>{{ format_currency(sale.total) }}</td>
+                <td>{{ sale.payment_method }}</td>
+                <td>{{ sale.seller }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
